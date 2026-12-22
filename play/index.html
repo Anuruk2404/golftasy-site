@@ -104,7 +104,16 @@ canvas{display:block;outline:none}
   };
   bar(0, T.a);
   if (Engine.getMissingFeatures({ threads: false }).length) { fail(T.no); return; }
-  new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":50062712,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
+  // Compressed pictures come in two kinds: computers read S3TC, phones and tablets ETC2. Each gets its own pack
+  // (tools/web_packs.py), so nobody downloads both.
+  var conf = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":52160544,"mobile.pck":52160544,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  try {
+    var gl = document.createElement('canvas').getContext('webgl2');
+    if (gl && !gl.getExtension('WEBGL_compressed_texture_s3tc') && conf.fileSizes['mobile.pck']) conf.mainPack = 'mobile.pck';
+    if (gl) { var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); }
+  } catch (e) {}
+  console.log('pack ' + (conf.mainPack || 'index.pck'));
+  new Engine(conf).startGame({
     args: window.golftasyArgs || [],                  // set only by tools/web_demo_test.py
     onProgress: function (now, all) {
       if (all > 0) bar(now / all * 85, T.a);
