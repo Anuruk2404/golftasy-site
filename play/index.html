@@ -35,6 +35,16 @@ canvas{display:block;outline:none}
 <div id="msg"></div></div>
 <button id="turn"><b>📱</b><span id="turnt"></span></button>
 <script>
+// Tablets and phones have two to three times the pixels the game needs: at most about 1.5 million are drawn (a
+// 1180 x 820 tablet ran at 16 frames a second at full sharpness, 22 Dec 2026).
+(function () {
+  var full = window.devicePixelRatio || 1;
+  Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: function () {
+    return Math.min(full, Math.max(1, Math.sqrt(1.5e6 / Math.max(1, window.innerWidth * window.innerHeight))));
+  } });
+})();
+</script>
+<script>
 // Godot 4.7 builds every lit material with code for area, spot and omni lights. The game has one sun and none of
 // those, and that code took Windows browsers 4 to 8 seconds per material (0.3 without): leave it out.
 (function () {
@@ -67,10 +77,26 @@ canvas{display:block;outline:none}
   }
   function fail(t) { $('row').style.display = $('bar').style.display = 'none'; $('msg').textContent = t; }
   $('turnt').innerHTML = T.turn;
-  $('turn').onclick = function () {
-    var e = document.documentElement;
-    if (e.requestFullscreen) e.requestFullscreen().then(function () { return screen.orientation.lock('landscape'); }).catch(function () {});
+  // Full screen on phones and tablets, from the turn-your-phone screen or the PLAY button (not on computers).
+  var asking = 0;                                   // two requests at once cancel each other
+  window.golftasyFull = function () {
+    var d = document, e = d.documentElement, go = e.requestFullscreen || e.webkitRequestFullscreen;
+    if (Date.now() - asking < 8000) return;
+    if (!go || d.fullscreenElement || d.webkitFullscreenElement || !matchMedia('(pointer: coarse)').matches) return;
+    asking = Date.now();
+    try {
+      var p = go.call(e);
+      if (p && p.then) p.then(function () { return screen.orientation.lock('landscape'); }).catch(function (x) { console.log('full screen: ' + x); });
+    } catch (x) { console.log('full screen: ' + x); }
   };
+  $('turn').onclick = window.golftasyFull;
+  // Browsers only allow it straight from a touch: the first tap once the game is up does it.
+  var first = function () {
+    if ($('load').style.opacity !== '0') return;
+    removeEventListener('touchend', first, true);
+    window.golftasyFull();
+  };
+  addEventListener('touchend', first, true);
   window.golftasyReady = function () {              // called by demo_ui.gd once the first pictures are drawn
     bar(100, T.c);
     $('load').style.opacity = 0;
@@ -78,7 +104,7 @@ canvas{display:block;outline:none}
   };
   bar(0, T.a);
   if (Engine.getMissingFeatures({ threads: false }).length) { fail(T.no); return; }
-  new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":50061976,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
+  new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":50062712,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
     args: window.golftasyArgs || [],                  // set only by tools/web_demo_test.py
     onProgress: function (now, all) {
       if (all > 0) bar(now / all * 85, T.a);
