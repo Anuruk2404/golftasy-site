@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Play Golftasy</title>
+<meta name="description" content="Play 3 holes of Golftasy free in your browser. No sign-up.">
+<style>
+@font-face{font-family:Fredoka;src:url(../fonts/Fredoka.ttf)}
+@font-face{font-family:Mitr;src:url(../fonts/Mitr-SemiBold.ttf)}
+html,body{margin:0;height:100%;overflow:hidden;background:#0f4a2c;touch-action:none;font-family:Fredoka,"Mitr",system-ui,sans-serif;color:#fff}
+canvas{display:block;outline:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(circle at 50% 35%,#2c9a58,#0f4a2c 75%);transition:opacity .4s}
+#load img{width:min(46vw,300px);height:auto}
+#row{width:min(78vw,460px);display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:600}
+#bar{width:min(78vw,460px);height:24px;border-radius:99px;background:#ffffff38;overflow:hidden;margin-top:-14px}
+#fill{height:100%;width:0;border-radius:99px;background:#ffb21a;overflow:hidden;transition:width .25s}
+#fill i{display:block;height:100%;width:100%;background:linear-gradient(90deg,transparent 30%,#ffffff80 50%,transparent 70%);animation:s 1.4s linear infinite}
+@keyframes s{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#msg{min-height:1.4em;font-size:16px;opacity:.85;text-align:center;padding:0 20px}
+#turn{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0f4a2c;font-size:22px;font-weight:600;text-align:center;border:0;color:#fff;font-family:inherit;width:100%}
+#turn b{font-size:64px;animation:r 2s ease-in-out infinite}
+@keyframes r{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="-1"></canvas>
+<div id="load"><img src="../logo.png" alt="Golftasy">
+<div id="row"><span id="what"></span><span id="pc">0%</span></div>
+<div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="fill"><i></i></div></div>
+<div id="msg"></div></div>
+<button id="turn"><b>📱</b><span id="turnt"></span></button>
+<script>
+// Godot 4.7 builds every lit material with code for area, spot and omni lights. The game has one sun and none of
+// those, and that code took Windows browsers 4 to 8 seconds per material (0.3 without): leave it out.
+(function () {
+  if (!window.WebGL2RenderingContext) return;
+  var P = WebGL2RenderingContext.prototype, S = P.shaderSource;
+  P.shaderSource = function (s, t) {
+    if (t.indexOf('DISABLE_LIGHT_AREA') > 0) {
+      ['AREA', 'OMNI', 'SPOT'].forEach(function (k) {
+        var d = 'DISABLE_LIGHT_' + k;
+        if (t.indexOf('#define ' + d + '\n') < 0) t = t.replace('\n', '\n#define ' + d + '\n');
+      });
+    }
+    return S.call(this, s, t);
+  };
+})();
+</script>
+<script src="index.js"></script>
+<script>
+(function () {
+  var th = false;
+  try { var l = localStorage.getItem('lang'); th = l ? l === 'th' : (navigator.language || '').indexOf('th') === 0; } catch (e) {}
+  var T = th ? { a: 'กำลังโหลดเกม', b: 'กำลังเตรียมสนาม', c: 'เกือบเสร็จแล้ว', turn: 'หมุนมือถือเป็นแนวนอน<br>หรือแตะเพื่อเล่นเต็มจอ', no: 'เบราว์เซอร์นี้เล่นไม่ได้ ลองใช้ Chrome หรือ Safari รุ่นล่าสุด', err: 'โหลดเกมไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง' }
+             : { a: 'Loading the game', b: 'Preparing the course', c: 'Almost there', turn: 'Turn your phone sideways<br>or tap to play full screen', no: 'This browser cannot run the game. Try the latest Chrome or Safari.', err: 'The game did not load. Please open this page again.' };
+  document.documentElement.lang = th ? 'th' : 'en';
+  var $ = function (i) { return document.getElementById(i); }, shown = 0;
+  function bar(p, what) {
+    shown = Math.max(shown, Math.min(100, Math.round(p)));
+    $('fill').style.width = shown + '%'; $('pc').textContent = shown + '%'; $('bar').setAttribute('aria-valuenow', shown);
+    if (what) $('what').textContent = what;
+  }
+  function fail(t) { $('row').style.display = $('bar').style.display = 'none'; $('msg').textContent = t; }
+  $('turnt').innerHTML = T.turn;
+  $('turn').onclick = function () {
+    var e = document.documentElement;
+    if (e.requestFullscreen) e.requestFullscreen().then(function () { return screen.orientation.lock('landscape'); }).catch(function () {});
+  };
+  window.golftasyReady = function () {              // called by demo_ui.gd once the first pictures are drawn
+    bar(100, T.c);
+    $('load').style.opacity = 0;
+    setTimeout(function () { $('load').style.display = 'none'; }, 450);
+  };
+  bar(0, T.a);
+  if (Engine.getMissingFeatures({ threads: false }).length) { fail(T.no); return; }
+  new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":50061976,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
+    args: window.golftasyArgs || [],                  // set only by tools/web_demo_test.py
+    onProgress: function (now, all) {
+      if (all > 0) bar(now / all * 85, T.a);
+      if (all > 0 && now >= all) bar(88, T.b);
+    }
+  }).then(function () { bar(95, T.c); }, function (e) { console.error(e); fail(T.err); });
+})();
+</script>
+</body>
+</html>
+
