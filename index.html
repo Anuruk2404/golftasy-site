@@ -3,118 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Golftasy – bright, easy golf for your phone</title>
-<meta name="description" content="Golftasy is a bright, easy golf game for Android. Drag to aim, tap three times, watch it fly. Three courses, four golfers, Survival mode.">
+<title>Golftasy – golf that's fun from the first ball</title>
+<meta name="description" content="Golftasy is a bright, easy golf game. Drag, tap, hit. Three courses, 54 holes, five golfers. Play 3 holes free in your browser.">
 <meta property="og:title" content="Golftasy">
-<meta property="og:description" content="Bright, easy golf for your phone. Coming soon to Google Play.">
-<meta property="og:image" content="https://golftasy.com/img/hero.jpg">
-<link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css">
+<meta property="og:description" content="Golf that's fun from the first ball. Play 3 holes free in your browser.">
+<meta property="og:image" content="https://golftasy.com/img/share.jpg">
+<meta property="og:url" content="https://golftasy.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3d26">
+<link rel="icon" href="icon-48.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="home.css">
 </head>
-<body class="home">
-
-<nav class="top">
-  <a href="#" class="brand"><img src="logo.png" alt=""><span>Golftasy</span></a>
-  <div class="nav-right">
-    <button class="lang" id="lang" type="button">ไทย</button>
-    <a href="play/" class="btn btn-mango btn-sm"><span data-en="Play now" data-th="เล่นเลย">Play now</span></a>
-  </div>
-</nav>
+<body>
 
 <header class="hero">
-  <img class="hero-bg" src="img/hero.jpg" alt="">
-  <div class="hero-shade"></div>
-  <div class="hero-text">
-    <img class="hero-logo" src="logo.png" alt="Golftasy">
-    <h1 data-en="Golf that's fun from the very first swing." data-th="กอล์ฟที่สนุกตั้งแต่วงสวิงแรก">Golf that's fun from the very first swing.</h1>
-    <p data-en="Drag to aim. Tap three times. Watch it fly." data-th="ลากเพื่อเล็ง แตะสามครั้ง แล้วดูลูกพุ่ง">Drag to aim. Tap three times. Watch it fly.</p>
-    <div class="cta" id="play">
-      <a href="play/" class="btn btn-mango btn-big"><b>▶</b> <span data-en="Play 3 holes now" data-th="ลองเล่น 3 หลุมเลย">Play 3 holes now</span></a>
-      <span class="chip" data-en="Free in your browser · about 60 MB" data-th="ฟรีบนเบราว์เซอร์ · โหลดราว 60 MB">Free in your browser · about 60 MB</span>
-      <span class="chip" data-en="Android app coming soon on Google Play" data-th="แอป Android เร็ว ๆ นี้บน Google Play">Android app coming soon on Google Play</span>
-    </div>
+  <picture><source media="(max-width: 760px)" srcset="img/poster-m.webp"><img class="poster" src="img/poster.webp" alt="Kai, Mali, Tong, Prem and Nina on a course above the Thai sea"></picture>
+  <img class="logo" src="img/logo.webp" alt="Golftasy" width="789" height="300">
+  <button class="lang" id="lang" type="button">ไทย</button>
+  <div class="hero-foot">
+    <h1 data-en="Golf that's fun from the first ball" data-th="กอล์ฟที่สนุกตั้งแต่ลูกแรก">Golf that's fun from the first ball</h1>
+    <a href="play/" class="play"><i aria-hidden="true"></i><span data-en="Play free" data-th="เล่นฟรีเลย">Play free</span></a>
+    <p data-en="No install. 3 holes in your browser." data-th="ไม่ต้องติดตั้ง ลองได้ 3 หลุม">No install. 3 holes in your browser.</p>
   </div>
-  <div class="flag-pin" aria-hidden="true"></div>
 </header>
 
+<main>
+<section class="where">
+  <h2 class="big" data-en="Where shall we play?" data-th="อยากออกรอบที่ไหน?">Where shall we play?</h2>
+  <div class="map">
+    <button type="button" class="sign s-valley" data-course="valley" aria-pressed="true"><b data-en="Valley" data-th="หุบเขา">Valley</b><small data-en="18 holes" data-th="18 หลุม">18 holes</small></button>
+    <button type="button" class="sign s-coast" data-course="coast" aria-pressed="false"><b data-en="Thai Sea" data-th="ทะเลไทย">Thai Sea</b><small data-en="18 holes" data-th="18 หลุม">18 holes</small></button>
+    <button type="button" class="sign s-desert" data-course="desert" aria-pressed="false"><b data-en="Desert" data-th="ทะเลทราย">Desert</b><small data-en="18 holes" data-th="18 หลุม">18 holes</small></button>
+  </div>
+  <div class="view" aria-live="polite">
+    <figure id="c-valley"><img src="img/c-valley-en.webp" data-src-en="img/c-valley-en.webp" data-src-th="img/c-valley-th.webp" alt="" loading="lazy" width="1370" height="740"><figcaption><b data-en="Valley" data-th="หุบเขา">Valley</b> <span data-en="Pine woods, ponds and soft hills. Try 3 holes here now." data-th="ป่าสน บ่อน้ำ เนินนุ่ม ๆ ลองบนเว็บได้ 3 หลุม">Pine woods, ponds and soft hills. Try 3 holes here now.</span></figcaption></figure>
+    <figure id="c-coast" hidden><img src="img/c-coast-en.webp" data-src-en="img/c-coast-en.webp" data-src-th="img/c-coast-th.webp" alt="" loading="lazy" width="1370" height="740"><figcaption><b data-en="Thai Sea" data-th="ทะเลไทย">Thai Sea</b> <span data-en="Limestone islands, longtail boats, sea wind. In the app." data-th="เขาหินปูน เรือหางยาว และลมทะเล (เล่นในแอป)">Limestone islands, longtail boats, sea wind. In the app.</span></figcaption></figure>
+    <figure id="c-desert" hidden><img src="img/c-desert-en.webp" data-src-en="img/c-desert-en.webp" data-src-th="img/c-desert-th.webp" alt="" loading="lazy" width="1370" height="740"><figcaption><b data-en="Desert" data-th="ทะเลทราย">Desert</b> <span data-en="Red rock, cactus and a golden evening sky. In the app." data-th="หินแดง กระบองเพชร และฟ้ายามเย็น (เล่นในแอป)">Red rock, cactus and a golden evening sky. In the app.</span></figcaption></figure>
+  </div>
+</section>
+
 <section class="how">
-  <h2 class="pennant" data-en="Three steps. That's the whole lesson." data-th="สามขั้นตอน เรียนจบแค่นี้">Three steps. That's the whole lesson.</h2>
-  <div class="steps">
-    <div class="step"><div class="num">1</div><h3 data-en="Drag to aim" data-th="ลากเพื่อเล็ง">Drag to aim</h3><p data-en="Marks on the ground show where the ball will land." data-th="มีเครื่องหมายบนพื้นบอกว่าลูกจะตกตรงไหน">Marks on the ground show where the ball will land.</p></div>
-    <div class="step"><div class="num">2</div><h3 data-en="Tap the club" data-th="แตะเลือกไม้">Tap the club</h3><p data-en="The game picks a good one for you. Change it with one tap." data-th="เกมเลือกไม้ที่เหมาะให้ก่อน เปลี่ยนได้ในแตะเดียว">The game picks a good one for you. Change it with one tap.</p></div>
-    <div class="step"><div class="num">3</div><h3 data-en="Tap, tap, tap!" data-th="แตะ แตะ แตะ!">Tap, tap, tap!</h3><p data-en="Start, power, then accuracy. Nail it for a PERFECT." data-th="เริ่ม แรง แล้วความแม่น ตีโดนจังหวะได้ PERFECT">Start, power, then accuracy. Nail it for a PERFECT.</p></div>
-  </div>
-  <img class="shot wide" src="img/perfect.jpg" alt="A PERFECT shot in Golftasy">
+  <h2 class="big" data-en="Three moves. That's all." data-th="สามจังหวะ แค่นี้พอ">Three moves. That's all.</h2>
+  <ol>
+    <li><img src="img/s-drag-en.webp" data-src-en="img/s-drag-en.webp" data-src-th="img/s-drag-th.webp" alt="" loading="lazy" width="900" height="486"><div><span class="ball">1</span><h3 data-en="Drag" data-th="ลาก">Drag</h3><p data-en="Drag the line to where you want the ball." data-th="ลากเส้นไปตรงที่อยากให้ลูกตก">Drag the line to where you want the ball.</p></div></li>
+    <li><img src="img/s-tap-en.webp" data-src-en="img/s-tap-en.webp" data-src-th="img/s-tap-th.webp" alt="" loading="lazy" width="900" height="486"><div><span class="ball">2</span><h3 data-en="Tap" data-th="แตะ">Tap</h3><p data-en="Tap HIT, then once more in the green." data-th="แตะปุ่มตี แล้วแตะอีกครั้งในช่องเขียว">Tap HIT, then once more in the green.</p></div></li>
+    <li><img src="img/s-hit-en.webp" data-src-en="img/s-hit-en.webp" data-src-th="img/s-hit-th.webp" alt="" loading="lazy" width="900" height="486"><div><span class="ball">3</span><h3 data-en="Hit!" data-th="ตี!">Hit!</h3><p data-en="One last tap in the gold. PERFECT!" data-th="แตะครั้งสุดท้ายในช่องทอง เพอร์เฟกต์!">One last tap in the gold. PERFECT!</p></div></li>
+  </ol>
 </section>
 
-<section class="courses">
-  <h2 class="pennant" data-en="Three courses, three moods" data-th="สามสนาม สามบรรยากาศ">Three courses, three moods</h2>
-  <div class="cards3">
-    <figure class="card"><img src="img/valley.jpg" alt=""><figcaption><b data-en="Golftasy Valley" data-th="หุบเขากอล์ฟแทซี">Golftasy Valley</b><span data-en="Green hills, calm ponds. Your first round." data-th="เนินเขาเขียว บ่อน้ำสงบ เริ่มเล่นที่นี่">Green hills, calm ponds. Your first round.</span></figcaption></figure>
-    <figure class="card"><img src="img/coast.jpg" alt=""><figcaption><b data-en="Coral Coast" data-th="ชายฝั่งปะการัง">Coral Coast</b><span data-en="Palm trees, white sand, sea breeze." data-th="ต้นมะพร้าว ทรายขาว ลมทะเล">Palm trees, white sand, sea breeze.</span></figcaption></figure>
-    <figure class="card"><img src="img/desert.jpg" alt=""><figcaption><b data-en="Sunset Desert" data-th="ทะเลทรายสนธยา">Sunset Desert</b><span data-en="Red rock, cactus and a hidden oasis." data-th="หินแดง กระบองเพชร และโอเอซิส">Red rock, cactus and a hidden oasis.</span></figcaption></figure>
-  </div>
+<section class="team">
+  <h2 class="big" data-en="Pick your golfer. They're all free." data-th="เลือกคนที่ใช่ ฟรีทุกคน">Pick your golfer. They're all free.</h2>
+  <ul>
+    <li><img src="img/g-kai.webp" alt="" loading="lazy"><b class="plank" data-en="Kai" data-th="ไค">Kai</b></li>
+    <li><img src="img/g-mali.webp" alt="" loading="lazy"><b class="plank" data-en="Mali" data-th="มะลิ">Mali</b></li>
+    <li><img src="img/g-tong.webp" alt="" loading="lazy"><b class="plank" data-en="Tong" data-th="ตง">Tong</b></li>
+    <li><img src="img/g-prem.webp" alt="" loading="lazy"><b class="plank" data-en="Prem" data-th="เปรม">Prem</b></li>
+    <li><img src="img/g-nina.webp" alt="" loading="lazy"><b class="plank" data-en="Nina" data-th="นีน่า">Nina</b></li>
+  </ul>
 </section>
 
-<section class="golfers split">
-  <div class="split-text">
-    <h2 class="pennant" data-en="Pick your golfer. Dress them up." data-th="เลือกนักกอล์ฟ แต่งตัวตามใจ">Pick your golfer. Dress them up.</h2>
-    <p data-en="Kai, Mali, Tong and Prem each swing in their own style and cheer (or sulk) after every hole. Outfits are just for looks. Your clubs and balls are what make you better." data-th="ไค มะลิ ตง และเปรม มีท่าสวิงของตัวเอง และดีใจ (หรืองอน) หลังจบทุกหลุม ชุดมีไว้ให้สวยอย่างเดียว ไม้และลูกกอล์ฟคือสิ่งที่ทำให้คุณเก่งขึ้น">Kai, Mali, Tong and Prem each swing in their own style and cheer (or sulk) after every hole. Outfits are just for looks. Your clubs and balls are what make you better.</p>
-    <ul class="ticks">
-      <li data-en="4 golfers, all free" data-th="นักกอล์ฟ 4 คน ใช้ได้ฟรีทุกคน">4 golfers, all free</li>
-      <li data-en="Outfit colours for every golfer" data-th="สีชุดสำหรับนักกอล์ฟทุกคน">Outfit colours for every golfer</li>
-      <li data-en="Clubs and balls you can collect and upgrade" data-th="สะสมไม้และลูกกอล์ฟเพื่อให้เก่งขึ้น">Clubs and balls you can collect and upgrade</li>
-    </ul>
-  </div>
-  <img class="shot" src="img/golfers.jpg" alt="The four golfers">
+<section class="club">
+  <h2 class="big" data-en="Easy alone. Better with friends." data-th="เล่นคนเดียวก็เพลิน ท้าเพื่อนยิ่งมัน">Easy alone. Better with friends.</h2>
+  <ul>
+    <li><img src="img/vs.webp" alt="" loading="lazy"><b class="plank" data-en="Challenge a friend" data-th="ท้าเพื่อนมาดวล">Challenge a friend</b></li>
+    <li><img src="img/league.webp" alt="" loading="lazy"><b class="plank" data-en="Climb the arena" data-th="ไต่อันดับในอารีนา">Climb the arena</b></li>
+    <li><img src="img/trophy.webp" alt="" loading="lazy"><b class="plank" data-en="New challenge daily" data-th="ชาเลนจ์ใหม่ทุกวัน">New challenge daily</b></li>
+  </ul>
 </section>
 
-<section class="survival split flip">
-  <div class="split-text">
-    <span class="tag" data-en="GAME MODE" data-th="โหมดเกม">GAME MODE</span>
-    <h2 data-en="Survival: stay on the fairway" data-th="เอาตัวรอด: อยู่บนแฟร์เวย์ให้ได้">Survival: stay on the fairway</h2>
-    <p data-en="You start with 3 balls. Miss the fairway and you lose one. Make a birdie and win one back. How many holes can you last?" data-th="เริ่มด้วยลูก 3 ลูก ตกนอกแฟร์เวย์เสีย 1 ลูก ทำเบอร์ดี้ได้คืน 1 ลูก คุณจะรอดได้กี่หลุม?">You start with 3 balls. Miss the fairway and you lose one. Make a birdie and win one back. How many holes can you last?</p>
-    <div class="balls" aria-hidden="true"><i></i><i></i><i></i></div>
-  </div>
-  <img class="shot" src="img/survival.jpg" alt="Survival mode">
+<section class="end">
+  <img src="img/hit.webp" alt="" width="273" height="300" loading="lazy">
+  <h2 class="big" data-en="Your ball is on the tee." data-th="ลูกตั้งทีรออยู่แล้ว">Your ball is on the tee.</h2>
+  <a href="play/" class="play"><i aria-hidden="true"></i><span data-en="Play free" data-th="เล่นฟรีเลย">Play free</span></a>
+  <p data-en="Loads about 60 MB. Android app coming soon on Google Play." data-th="โหลดราว 60 MB · แอป Android เร็ว ๆ นี้บน Google Play">Loads about 60 MB. Android app coming soon on Google Play.</p>
 </section>
+</main>
 
-<section class="more">
-  <h2 class="pennant" data-en="Made for everyone" data-th="ทำมาเพื่อทุกคน">Made for everyone</h2>
-  <div class="cards4">
-    <div class="mini"><div class="ico">⛳</div><b data-en="New to golf? Perfect." data-th="ไม่เคยเล่นกอล์ฟ? ยิ่งดี">New to golf? Perfect.</b><p data-en="One step at a time. No rules to learn first." data-th="สอนทีละขั้น ไม่ต้องรู้กติกามาก่อน">One step at a time. No rules to learn first.</p></div>
-    <div class="mini"><div class="ico">🏆</div><b data-en="Room to get good" data-th="เล่นจริงจังก็ได้">Room to get good</b><p data-en="Wind, spin, lies and PERFECT timing for players who want more." data-th="ลม การหมุน ลักษณะพื้น และจังหวะ PERFECT สำหรับคนที่อยากเก่ง">Wind, spin, lies and PERFECT timing for players who want more.</p></div>
-    <div class="mini"><div class="ico">💬</div><b data-en="English and Thai" data-th="ภาษาไทยและอังกฤษ">English and Thai</b><p data-en="Switch language any time in settings." data-th="เปลี่ยนภาษาได้ทุกเมื่อในการตั้งค่า">Switch language any time in settings.</p></div>
-    <div class="mini"><div class="ico">✈️</div><b data-en="Plays offline" data-th="เล่นได้แม้ไม่มีเน็ต">Plays offline</b><p data-en="No sign-up. Only online matches need a connection." data-th="ไม่ต้องสมัคร ใช้เน็ตเฉพาะแมตช์ออนไลน์">No sign-up. Only online matches need a connection.</p></div>
-  </div>
-</section>
-
-<section class="final">
-  <img class="final-logo" src="logo.png" alt="">
-  <h2 data-en="Tee off soon." data-th="เตรียมออกรอบเร็ว ๆ นี้">Tee off soon.</h2>
-  <a href="play/" class="btn btn-mango btn-big"><b>▶</b> <span data-en="Play 3 holes now" data-th="ลองเล่น 3 หลุมเลย">Play 3 holes now</span></a>
-</section>
-
-<footer class="foot">
+<footer>
   <a href="privacy/" data-en="Privacy Policy" data-th="นโยบายความเป็นส่วนตัว">Privacy Policy</a>
-  <span>·</span>
   <a href="mailto:anurukpooh@gmail.com" data-en="Contact" data-th="ติดต่อ">Contact</a>
-  <div class="copy">© 2026 Golftasy</div>
+  <span>© 2026 Golftasy</span>
 </footer>
+<div class="stick" id="stick"><a href="play/" class="play"><i aria-hidden="true"></i><span data-en="Play free" data-th="เล่นฟรีเลย">Play free</span></a></div>
 
 <script>
 (function () {
-  var btn = document.getElementById('lang');
+  var d = document, root = d.documentElement, btn = d.getElementById('lang');
   function set(l) {
-    document.documentElement.lang = l;
-    document.querySelectorAll('[data-' + l + ']').forEach(function (e) { e.textContent = e.getAttribute('data-' + l); });
+    root.lang = l;
+    d.querySelectorAll('[data-' + l + ']').forEach(function (e) { e.textContent = e.getAttribute('data-' + l); });
+    d.querySelectorAll('[data-src-' + l + ']').forEach(function (e) { e.src = e.getAttribute('data-src-' + l); });
     btn.textContent = l === 'th' ? 'EN' : 'ไทย';
-    try { localStorage.setItem('lang', l); } catch (e) {}
   }
-  var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
-  var l = saved || ((navigator.language || '').indexOf('th') === 0 ? 'th' : 'en');
-  if (l === 'th') set('th');
-  btn.addEventListener('click', function () { set(document.documentElement.lang === 'th' ? 'en' : 'th'); });
+  var l = null; try { l = localStorage.getItem('lang'); } catch (e) {}
+  if ((l || ((navigator.language || '').indexOf('th') === 0 ? 'th' : 'en')) === 'th') set('th');
+  btn.addEventListener('click', function () { var n = root.lang === 'th' ? 'en' : 'th'; set(n); try { localStorage.setItem('lang', n); } catch (e) {} });
+  var signs = d.querySelectorAll('.sign');
+  signs.forEach(function (s) { s.addEventListener('click', function () {
+    signs.forEach(function (o) { var on = o === s; o.setAttribute('aria-pressed', on); d.getElementById('c-' + o.dataset.course).hidden = !on; });
+    d.querySelector('.view').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }); });
+  if ('IntersectionObserver' in window) {
+    var seen = {}, stick = d.getElementById('stick');
+    new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.className] = e.isIntersecting; }); stick.classList.toggle('on', !seen.hero && !seen.end); }).observe(d.querySelector('.hero'));
+    var o2 = new IntersectionObserver(function (es) { es.forEach(function (e) { seen.end = e.isIntersecting; }); if (seen.end) stick.classList.remove('on'); else if (!seen.hero) stick.classList.add('on'); });
+    o2.observe(d.querySelector('.end'));
+  }
 })();
 </script>
 </body>
