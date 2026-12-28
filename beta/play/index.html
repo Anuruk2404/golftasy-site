@@ -117,7 +117,7 @@ canvas{display:block;outline:none}
   if (Engine.getMissingFeatures({ threads: false }).length) { fail(T.no); return; }
   // Compressed pictures come in two kinds: computers read S3TC, phones and tablets ETC2. Each gets its own pack
   // (tools/web_packs.py), so nobody downloads both.
-  var tex = 'tex_pc.pck', conf = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":98856512,"tex_pc.pck":45999628,"tex_phone.pck":45999628,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  var tex = 'tex_pc.pck', conf = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":90330064,"tex_pc.pck":58701820,"tex_phone.pck":58701820,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
   try {
     var gl = document.createElement('canvas').getContext('webgl2');
     if (gl && !gl.getExtension('WEBGL_compressed_texture_s3tc') ) tex = 'tex_phone.pck';

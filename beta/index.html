@@ -10,6 +10,17 @@
 <link rel="stylesheet" href="../home.css?v=2">
 <style>
 .tag { display: inline-block; font-size: 1.05rem; font-weight: 700; color: var(--ink); background: var(--mango); padding: .15em .8em; border-radius: 1em; text-shadow: none; margin-bottom: .4em; }
+.how { padding: 46px 20px 50px; text-align: center; background: var(--deep); }
+.how .cols { display: grid; gap: 28px; justify-items: center; align-items: center; max-width: 940px; margin: 26px auto 0; }
+.film { position: relative; width: 100%; max-width: 420px; }
+.film button { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 26px; white-space: nowrap; font: inherit; font-size: 1.3rem; font-weight: 700; color: var(--ink); background: var(--mango); border: 4px solid #fff; border-radius: 34px; cursor: pointer; }
+.film button i { border: 12px solid transparent; border-left: 19px solid var(--ink); border-right: 0; }
+.how video { display: block; width: 100%; aspect-ratio: 4/5; border-radius: 22px; border: 4px solid var(--mango); background: #0f3d26; }
+.how ol { counter-reset: n; display: grid; gap: 20px; text-align: left; max-width: 26em; }
+.how ol li { counter-increment: n; position: relative; padding-left: 56px; font-size: 1.2rem; font-weight: 600; min-height: 40px; }
+.how ol li::before { content: counter(n); position: absolute; left: 0; top: -2px; width: 40px; height: 40px; line-height: 40px; text-align: center; font-weight: 700; color: var(--ink); background: url("../img/ball.webp") center/40px no-repeat; }
+.how b { color: var(--mango); } .how b.g { color: #8ff07a; }
+@media (min-width: 800px) { .how .cols { grid-template-columns: 420px 1fr; } }
 .know { padding: 44px 20px 50px; background: linear-gradient(var(--deep), #2c7a35); }
 .know ul { max-width: 760px; margin: 26px auto 0; }
 .know li { font-size: 1.2rem; font-weight: 600; padding: 16px 0 16px 58px; border-bottom: 2px dashed rgba(255,255,255,.28); background: url("../img/ball.webp") 6px 20px/32px auto no-repeat; }
@@ -28,10 +39,23 @@
   <div class="hero-foot">
     <h1><span class="tag">CLOSED BETA</span><br><span data-en="You're invited to play first" data-th="ชวนคุณมาเล่นก่อนใคร">You're invited to play first</span></h1>
     <a href="play/" class="play"><i aria-hidden="true"></i><span data-en="Play" data-th="เล่นเลย">Play</span></a>
-    <p data-en="18 holes in your browser. Loads about 125 MB, Wi-Fi is best." data-th="18 หลุมในเบราว์เซอร์ โหลดราว 125 MB ใช้ Wi-Fi ดีที่สุด">18 holes in your browser. Loads about 125 MB, Wi-Fi is best.</p>
+    <p data-en="18 holes in your browser. Loads about 130 MB, Wi-Fi is best." data-th="18 หลุมในเบราว์เซอร์ โหลดราว 130 MB ใช้ Wi-Fi ดีที่สุด">18 holes in your browser. Loads about 130 MB, Wi-Fi is best.</p>
   </div>
 </header>
 <main>
+<section class="how">
+  <h2 class="big" data-en="Let the bar run, then press" data-th="ปล่อยให้เกจวิ่ง แล้วค่อยกด">Let the bar run, then press</h2>
+  <div class="cols">
+    <div class="film"><video src="howto.mp4" poster="howto.webp" playsinline preload="none" aria-label="How to time a shot and a putt"></video><button type="button" id="film"><i aria-hidden="true"></i><span data-en="Watch, 1 minute" data-th="ดูคลิป 1 นาที">Watch, 1 minute</span></button></div>
+    <ol>
+      <li><span data-en="Drag the line to where you want the ball." data-th="ลากเส้นไปตรงที่อยากให้ลูกไป">Drag the line to where you want the ball.</span></li>
+      <li><span data-en="Press HIT once. The bar starts to run. Don't press yet." data-th="กด ตี 1 ครั้ง เกจจะเริ่มวิ่ง ยังไม่ต้องกดซ้ำ">Press HIT once. The bar starts to run. Don't press yet.</span></li>
+      <li><b class="g" data-en="Green box: press." data-th="ถึงช่องเขียว กด">Green box: press.</b> <span data-en="That is the distance." data-th="ได้ระยะตามที่เล็ง">That is the distance.</span></li>
+      <li><b data-en="Gold box: press again." data-th="ถึงช่องทอง กดอีกครั้ง">Gold box: press again.</b> <span data-en="That keeps it straight." data-th="ลูกไปตรงตามเส้น">That keeps it straight.</span></li>
+      <li><span data-en="Putting works the same way." data-th="พัตต์ก็กดจังหวะเดียวกัน">Putting works the same way.</span></li>
+    </ol>
+  </div>
+</section>
 <section class="know">
   <h2 class="big" data-en="Good to know before you tee off" data-th="รู้ไว้ก่อนเริ่มเล่น">Good to know before you tee off</h2>
   <ul>
@@ -61,6 +85,8 @@
   }
   var l = null; try { l = localStorage.getItem('lang'); } catch (e) {}
   if ((l || ((navigator.language || '').indexOf('th') === 0 ? 'th' : 'en')) === 'th') set('th');
+  var film = d.getElementById('film'), v = d.querySelector('.film video');
+  film.addEventListener('click', function () { film.remove(); v.controls = true; v.play(); });
   btn.addEventListener('click', function () { var n = root.lang === 'th' ? 'en' : 'th'; set(n); try { localStorage.setItem('lang', n); } catch (e) {} });
 })();
 </script>
