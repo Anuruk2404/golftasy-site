@@ -48,15 +48,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .view figcaption b { font-size: 1.6rem; margin-right: .5em; color: #ffd34d; }
 
 /* mown fairway: three moves, going up the hole */
-.how { padding: 70px 20px 90px; background: repeating-linear-gradient(100deg, #3f8f35 0 110px, #4a9c3d 110px 220px); }
-.how ol { max-width: 1120px; margin: 44px auto 0; display: grid; gap: 34px; }
-.how li { display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; align-items: center; }
-.how li:nth-child(even) { grid-template-columns: 1fr 1.45fr; } .how li:nth-child(even) img { order: 2; } .how li:nth-child(even) div { text-align: right; justify-items: end; }
-.how li img { width: 100%; height: auto; border-radius: 18px; border: 5px solid var(--cream); box-shadow: 0 14px 26px rgba(0,0,0,.35); }
-.how li div { display: grid; justify-items: start; gap: 6px; }
 .ball { width: 74px; height: 76px; display: grid; place-items: center; background: url("img/ball.webp") center/100% 100%; color: var(--ink); font-size: 1.9rem; font-weight: 700; }
-.how h3 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; color: #ffd34d; text-shadow: var(--rim); }
-.how p { font-size: 1.35rem; font-weight: 500; text-shadow: 0 2px 4px rgba(0,0,0,.45); max-width: 18em; }
 
 /* the green: everybody stands there */
 .team { padding: 40px 10px 46px; background: url("img/green.webp") center bottom/cover; }
@@ -95,12 +87,50 @@ footer a { color: #d9f5de; padding: 10px 0; }
   .sign b { font-size: 1.5rem; top: 57.5%; } .sign small { font-size: 1.05rem; top: 70%; }
   .s-valley b, .s-valley small { left: 10%; right: -10%; } .s-valley b, .s-valley small { left: 20%; right: 0; } .s-desert b, .s-desert small { left: 0; right: 18%; }
   .view { padding: 0 12px; margin-top: 14px; } .view img { aspect-ratio: 4/3; object-fit: cover; } .view figcaption { padding: 12px 4px 0; font-size: 1.1rem; } .view figcaption b { display: block; }
-  .how { padding: 46px 14px 56px; } .how li, .how li:nth-child(even) { grid-template-columns: 1fr; gap: 0; }
-  .how li:nth-child(even) img { order: 0; } .how li:nth-child(even) div { text-align: left; justify-items: start; }
-  .how li div { grid-template-columns: auto auto 1fr; align-items: center; gap: 0 12px; margin-top: -26px; padding-left: 10px; z-index: 1; } .how p { grid-column: 1/-1; font-size: 1.2rem; } .how h3 { font-size: 2.6rem; }
   .team { background-position: 50% 100%; padding: 36px 6px 40px; } .team ul { flex-wrap: wrap; margin-top: 120px; gap: 18px 0; } .team li { flex: 0 0 33.3%; } .team li img { height: 215px; } .plank { min-width: 108px; min-height: 50px; padding: 2px 20px; font-size: 1.15rem; }
   .club ul { flex-direction: column; align-items: center; margin-top: 40px; gap: 26px; } .club li img { height: 120px; } .club li { gap: 0; }
   .stick { display: block; position: fixed; z-index: 5; left: 50%; bottom: 6px; transform: translate(-50%, 130%); transition: transform .25s; } .stick.on { transform: translate(-50%, 0); }
   .stick .play { width: 230px; height: 82px; font-size: 1.4rem; } footer { padding-bottom: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* one stroke on the page: the real course, Kai's real swing, the game's own three taps */
+.try { position: relative; overflow: hidden; height: min(86vh, 58vw); min-height: 600px; background: var(--deep); -webkit-user-select: none; user-select: none; }
+.try canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.try::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 70px; background: linear-gradient(var(--deep), rgba(15,61,38,0)); pointer-events: none; }
+.try-top { position: absolute; z-index: 2; inset: 34px 4vw auto; pointer-events: none; text-align: center; }
+.try-say { margin-top: 6px; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 600; text-shadow: var(--rim); min-height: 1.5em; }
+.try[data-st="swing"] h2, .try[data-st="end"] h2 { display: none; }
+.try[data-st="end"] .try-say { font-size: clamp(1.7rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.try[data-st="end"] .word { visibility: hidden; }
+.try-say.pop { animation: trypop .35s; }
+@keyframes trypop { from { transform: scale(.86); opacity: 0; } 60% { transform: scale(1.05); } }
+.bar { position: absolute; z-index: 2; left: 50%; bottom: 38px; width: min(56vw, 760px); height: 40px; transform: translateX(-50%); border-radius: 20px; background: repeating-linear-gradient(90deg, #0e372a 0 9%, #134630 9% 18%); box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--mango), 0 0 0 7px var(--ink), 0 9px 18px rgba(0,0,0,.45); transition: opacity .25s; }
+.bar[data-on="0"], .hitb[hidden] { opacity: 0; pointer-events: none; }
+.zone { position: absolute; top: 2px; bottom: 2px; border-radius: 9px; border: 2px solid #fff; opacity: .45; transition: opacity .15s; }
+.zone.green { background: linear-gradient(#dbff8f, #7fe04c); } .zone.gold { background: linear-gradient(#ffed80, #ffa81a); }
+.bar.up .green, .bar.down .gold { opacity: 1; animation: beat .8s infinite; }
+@keyframes beat { 50% { box-shadow: 0 0 0 5px rgba(255,255,255,.5); } }
+.trail { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 20px 0 0 20px; background: linear-gradient(90deg, rgba(110,212,40,.15), rgba(255,230,66,.75)); }
+.roll { position: absolute; left: 0; top: -40px; width: 50px; height: 51px; margin-left: -25px; background: url("img/ball.webp") center/100% 100%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.5)); }
+.roll::after { content: ""; position: absolute; left: 23px; top: 44px; width: 4px; height: 40px; background: #fff; box-shadow: 0 0 0 1.5px var(--ink); }
+.hitb { position: absolute; z-index: 3; right: max(4vw, calc(50% - 640px)); bottom: 26px; width: 158px; height: 174px; background: url("img/hit.webp") center/100% 100%; color: #14532d; font-weight: 700; font-size: 2.5rem; padding-bottom: 26px; touch-action: manipulation; filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); transition: transform .12s, opacity .2s; }
+.hitb.go { animation: glow 1s infinite; } .hitb:active { transform: scale(.94); }
+@keyframes glow { 50% { filter: drop-shadow(0 0 22px #ffe27a) drop-shadow(0 0 8px #ffe27a); transform: scale(1.04); } }
+.done { position: absolute; z-index: 3; inset: auto 3vw 30px 48vw; display: grid; justify-items: center; gap: 6px; }
+.done[hidden] { display: none; }
+.done .play { width: 320px; }
+.again { min-height: 52px; padding: 0 28px; border-radius: 26px; background: var(--ink); border: 3px solid var(--mango); font-size: 1.2rem; font-weight: 600; }
+.word { position: absolute; z-index: 2; left: 0; right: 0; top: 34px; text-align: center; pointer-events: none; font-size: clamp(3rem, 7vw, 5.4rem); font-weight: 700; line-height: 1.2; text-shadow: var(--rim); }
+.word.show { animation: word 1.5s both; } .word { opacity: 0; }
+@keyframes word { 0% { opacity: 0; transform: scale(.4); } 14% { opacity: 1; transform: scale(1.12); } 22%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-14px); } }
+@media (max-width: 760px) {
+  body.hitting .stick { visibility: hidden; }
+  .try { height: 780px; min-height: 0; }
+  .try-top { inset: 30px 12px auto; }
+  .bar { width: calc(100% - 48px); bottom: 178px; height: 42px; }
+  .hitb { right: 50%; transform: translateX(50%); bottom: 12px; width: 134px; height: 147px; font-size: 2.1rem; }
+  .hitb:active { transform: translateX(50%) scale(.94); }
+  @keyframes glow { 50% { filter: drop-shadow(0 0 18px #ffe27a); } }
+  .done { inset: auto 0 14px; } .word { top: 40px; }
+}
