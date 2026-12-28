@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Play Golftasy</title>
+<meta name="description" content="Golftasy closed beta: 18 holes in your browser.">
+<style>
+@font-face{font-family:Fredoka;src:url(../fonts/Fredoka.ttf)}
+@font-face{font-family:Mitr;src:url(../fonts/Mitr-SemiBold.ttf)}
+html,body{margin:0;height:100%;overflow:hidden;background:#0f4a2c;touch-action:none;font-family:Fredoka,"Mitr",system-ui,sans-serif;color:#fff}
+canvas{display:block;outline:none}
+#load{position:fixed;inset:0;background:#145a3c url(loading.webp) center/cover no-repeat;transition:opacity .4s;--h:max(1vh,3.4px)}
+#logo{position:absolute;top:.7vh;right:max(2vw,calc(14.7*var(--h)));width:min(calc(70*var(--h)),62vw);height:auto}
+#bar{position:absolute;left:50%;bottom:calc(9.6*var(--h));width:min(calc(123*var(--h)),84vw);height:calc(3.9*var(--h));transform:translateX(-50%);border-radius:99px;background:#0c3426;box-shadow:0 0 0 calc(.8*var(--h)) #ffbe32,0 0 0 calc(1*var(--h)) #96600a,0 calc(1.4*var(--h)) calc(2*var(--h)) #0008}
+#fill{position:absolute;left:0;top:0;bottom:0;width:4%;border-radius:99px;background:linear-gradient(#fff6 8%,#fff0 34%),repeating-linear-gradient(123deg,#8cde46 0 calc(3.2*var(--h)),#68be30 calc(3.2*var(--h)) calc(6.4*var(--h)));transition:width .25s}
+#cup{position:absolute;right:calc(1.5*var(--h));top:26%;width:calc(4.6*var(--h));height:56%;border-radius:50%;background:#061612}
+#flag{position:absolute;right:calc(-6.3*var(--h));bottom:50%;height:calc(18*var(--h));width:auto}
+#ball{position:absolute;left:4%;top:42%;width:calc(7.3*var(--h));height:calc(7.3*var(--h));transform:translate(-50%,-50%);border-radius:50%;background:#f7f9fc;border:max(1.5px,calc(.3*var(--h))) solid #13203a;overflow:hidden;transition:left .25s;box-sizing:border-box}
+#ball i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#cdd6e2 32%,#cdd6e200 42%) 0 0/22% 38%,radial-gradient(circle,#cdd6e2 32%,#cdd6e200 42%) 11% 24%/22% 38%;transition:transform .25s}
+#ball:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff 6%,#fff0 40%),radial-gradient(circle at 36% 30%,#0000 46%,#2a406a66 100%)}
+#row{position:absolute;left:50%;bottom:calc(2.6*var(--h));transform:translateX(-50%);width:min(calc(123*var(--h)),84vw);display:flex;justify-content:space-between;gap:14px;font-size:max(13px,calc(3*var(--h)));font-weight:500;white-space:nowrap;color:#fff7e1;text-shadow:0 1px 3px #021a10,0 0 6px #021a10}
+#msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80vw;font-size:18px;text-align:center;padding:16px 24px;border-radius:14px;background:#0c3426f2}
+#msg:empty{display:none}
+#turn{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0f4a2c;font-size:22px;font-weight:600;text-align:center;border:0;color:#fff;font-family:inherit;width:100%}
+#turn b{font-size:64px;animation:r 2s ease-in-out infinite}
+@keyframes r{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="-1"></canvas>
+<div id="load"><img id="logo" src="logo.webp" alt="Golftasy">
+<div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div><div id="cup"></div><img id="flag" src="flag.webp" alt=""><div id="ball"><i></i></div></div>
+<div id="row"><span id="tip"></span><span id="what"></span></div>
+<div id="msg"></div></div>
+<button id="turn"><b>📱</b><span id="turnt"></span></button>
+<script>
+// Tablets and phones have two to three times the pixels the game needs: at most about 1.5 million are drawn (a
+// 1180 x 820 tablet ran at 16 frames a second at full sharpness, 22 Dec 2026).
+(function () {
+  var full = window.devicePixelRatio || 1;
+  Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: function () {
+    return Math.min(full, Math.max(1, Math.sqrt(1.5e6 / Math.max(1, window.innerWidth * window.innerHeight))));
+  } });
+})();
+</script>
+<script>
+// Godot 4.7 builds every lit material with code for area, spot and omni lights. The game has one sun and none of
+// those, and that code took Windows browsers 4 to 8 seconds per material (0.3 without): leave it out.
+(function () {
+  if (!window.WebGL2RenderingContext) return;
+  var P = WebGL2RenderingContext.prototype, S = P.shaderSource;
+  P.shaderSource = function (s, t) {
+    if (t.indexOf('DISABLE_LIGHT_AREA') > 0) {
+      ['AREA', 'OMNI', 'SPOT'].forEach(function (k) {
+        var d = 'DISABLE_LIGHT_' + k;
+        if (t.indexOf('#define ' + d + '\n') < 0) t = t.replace('\n', '\n#define ' + d + '\n');
+      });
+    }
+    return S.call(this, s, t);
+  };
+})();
+</script>
+<script src="index.js"></script>
+<script>
+(function () {
+  var th = false;
+  try { var l = localStorage.getItem('lang'); th = l ? l === 'th' : (navigator.language || '').indexOf('th') === 0; } catch (e) {}
+  var T = th ? { a: 'กำลังโหลดเกม', b: 'กำลังเตรียมสนาม', c: 'เกือบเสร็จแล้ว', turn: 'หมุนมือถือเป็นแนวนอน<br>หรือแตะเพื่อเล่นเต็มจอ', no: 'เบราว์เซอร์นี้เล่นไม่ได้ ลองใช้ Chrome หรือ Safari รุ่นล่าสุด', err: 'โหลดเกมไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง' }
+             : { a: 'Loading the game', b: 'Preparing the course', c: 'Almost there', turn: 'Turn your phone sideways<br>or tap to play full screen', no: 'This browser cannot run the game. Try the latest Chrome or Safari.', err: 'The game did not load. Please open this page again.' };
+  document.documentElement.lang = th ? 'th' : 'en';
+  var $ = function (i) { return document.getElementById(i); }, shown = 0, now = '';
+  // The same tips as in the game (scripts/loading.gd), one after another.
+  var tips = th ? ['ลมแรงให้เล็งเผื่อฝั่งที่ลมพัดมา', 'ตีเพอร์เฟกต์ ลูกจะพุ่งตรงเป๊ะ', 'หญ้ายาวกับทรายทำให้ลูกไปได้ไม่ไกล', 'พัตต์ขึ้นเนิน ให้ตีแรงขึ้นอีกนิด']
+    : ['Strong wind? Aim toward the side it blows from', 'A perfect hit flies dead straight', 'Long grass and sand take distance off the shot', 'Putting uphill? Hit a little harder'], tipNo = Math.floor(Math.random() * 4);
+  function tip() { $('tip').textContent = tips[tipNo++ % 4]; }
+  tip(); var tipClock = setInterval(tip, 6000);
+  function bar(p, what) {
+    shown = Math.max(shown, Math.min(100, Math.round(p)));
+    var at = 3 + shown * .94;                       // the ball: from the tee end to the cup
+    $('fill').style.width = $('ball').style.left = at + '%'; $('ball').firstChild.style.transform = 'rotate(' + at * 19 + 'deg)';
+    $('bar').setAttribute('aria-valuenow', shown); if (what) now = what; $('what').textContent = now + '  ' + shown + '%';
+  }
+  function fail(t) { $('row').style.display = $('bar').style.display = 'none'; $('msg').textContent = t; }
+  $('turnt').innerHTML = T.turn;
+  // Full screen on phones and tablets, from the turn-your-phone screen or the PLAY button (not on computers).
+  var asking = 0;                                   // two requests at once cancel each other
+  window.golftasyFull = function () {
+    var d = document, e = d.documentElement, go = e.requestFullscreen || e.webkitRequestFullscreen;
+    if (Date.now() - asking < 8000) return;
+    if (!go || d.fullscreenElement || d.webkitFullscreenElement || !matchMedia('(pointer: coarse)').matches) return;
+    asking = Date.now();
+    try {
+      var p = go.call(e);
+      if (p && p.then) p.then(function () { return screen.orientation.lock('landscape'); }).catch(function (x) { console.log('full screen: ' + x); });
+    } catch (x) { console.log('full screen: ' + x); }
+  };
+  $('turn').onclick = window.golftasyFull;
+  // Browsers only allow it straight from a touch: the first tap once the game is up does it.
+  var first = function () {
+    if ($('load').style.opacity !== '0') return;
+    removeEventListener('touchend', first, true);
+    window.golftasyFull();
+  };
+  addEventListener('touchend', first, true);
+  window.golftasyReady = function () {              // called by demo_ui.gd once the first pictures are drawn
+    bar(100, T.c);
+    $('load').style.opacity = 0;
+    setTimeout(function () { $('load').style.display = 'none'; clearInterval(tipClock); }, 450);
+  };
+  bar(0, T.a);
+  if (Engine.getMissingFeatures({ threads: false }).length) { fail(T.no); return; }
+  // Compressed pictures come in two kinds: computers read S3TC, phones and tablets ETC2. Each gets its own pack
+  // (tools/web_packs.py), so nobody downloads both.
+  var tex = 'tex_pc.pck', conf = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":98856512,"tex_pc.pck":45999628,"tex_phone.pck":45999628,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  try {
+    var gl = document.createElement('canvas').getContext('webgl2');
+    if (gl && !gl.getExtension('WEBGL_compressed_texture_s3tc') ) tex = 'tex_phone.pck';
+    if (gl) { var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); }
+  } catch (e) {}
+  console.log('pack ' + tex);
+  conf.args = ['--main-pack', 'index.pck'].concat(window.golftasyArgs || []);                 // set only by tools/web_demo_test.py
+  conf.onProgress = function (now, all) {
+      if (all > 0) bar(now / all * 85, T.a);
+      if (all > 0 && now >= all) bar(88, T.b);
+  };
+  var eng = new Engine(conf);
+  Promise.all([eng.init('index'), eng.preloadFile('index.pck', 'index.pck'), eng.preloadFile(tex, '/tex.pck')])
+    .then(function () { return eng.start(); }).then(function () { bar(95, T.c); }, function (e) { console.error(e); fail(T.err); });
+})();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golftasy closed beta</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f3d26">
+<link rel="icon" href="../icon-48.png"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../home.css?v=2">
+<style>
+.tag { display: inline-block; font-size: 1.05rem; font-weight: 700; color: var(--ink); background: var(--mango); padding: .15em .8em; border-radius: 1em; text-shadow: none; margin-bottom: .4em; }
+.know { padding: 44px 20px 50px; background: linear-gradient(var(--deep), #2c7a35); }
+.know ul { max-width: 760px; margin: 26px auto 0; }
+.know li { font-size: 1.2rem; font-weight: 600; padding: 16px 0 16px 58px; border-bottom: 2px dashed rgba(255,255,255,.28); background: url("../img/ball.webp") 6px 20px/32px auto no-repeat; }
+.know li:last-child { border: 0; }
+.droid { display: grid; justify-items: center; gap: 14px; padding: 46px 20px 40px; text-align: center; background: linear-gradient(#2c7a35, var(--deep)); }
+.droid p { max-width: 34em; font-size: 1.1rem; }
+.droid ol { counter-reset: n; display: grid; gap: 12px; }
+.droid li a { display: inline-block; min-height: 52px; padding: 12px 26px; border-radius: 26px; background: var(--ink); border: 3px solid var(--mango); color: #fff; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <picture><source media="(max-width: 760px)" srcset="../img/poster-m.webp"><img class="poster" src="../img/poster.webp" alt="The five golfers on a course above the Thai sea"></picture>
+  <img class="logo" src="../img/logo.webp" alt="Golftasy" width="789" height="300">
+  <button class="lang" id="lang" type="button">ไทย</button>
+  <div class="hero-foot">
+    <h1><span class="tag">CLOSED BETA</span><br><span data-en="You're invited to play first" data-th="ชวนคุณมาเล่นก่อนใคร">You're invited to play first</span></h1>
+    <a href="play/" class="play"><i aria-hidden="true"></i><span data-en="Play" data-th="เล่นเลย">Play</span></a>
+    <p data-en="18 holes in your browser. Loads about 125 MB, Wi-Fi is best." data-th="18 หลุมในเบราว์เซอร์ โหลดราว 125 MB ใช้ Wi-Fi ดีที่สุด">18 holes in your browser. Loads about 125 MB, Wi-Fi is best.</p>
+  </div>
+</header>
+<main>
+<section class="know">
+  <h2 class="big" data-en="Good to know before you tee off" data-th="รู้ไว้ก่อนเริ่มเล่น">Good to know before you tee off</h2>
+  <ul>
+    <li data-en="The game is not finished. If something looks wrong, tell the person who sent you this link. A screenshot helps a lot." data-th="เกมยังไม่เสร็จสมบูรณ์ เจออะไรแปลก ๆ บอกคนที่ส่งลิงก์นี้ให้คุณได้เลย มีภาพหน้าจอด้วยยิ่งดี">The game is not finished. If something looks wrong, tell the person who sent you this link. A screenshot helps a lot.</li>
+    <li data-en="Your coins, clothes and scores are kept in this browser only. Clearing its data, or a private window, starts you over." data-th="เหรียญ ชุด และคะแนน เก็บไว้ในเบราว์เซอร์นี้เท่านั้น ถ้าล้างข้อมูลหรือเปิดแบบส่วนตัว จะเริ่มใหม่">Your coins, clothes and scores are kept in this browser only. Clearing its data, or a private window, starts you over.</li>
+    <li data-en="Turn your phone sideways. On a computer, use the mouse." data-th="เล่นบนมือถือให้หมุนเป็นแนวนอน บนคอมใช้เมาส์">Turn your phone sideways. On a computer, use the mouse.</li>
+    <li data-en="Please don't post the link in public. It is for invited players." data-th="ขอไม่โพสต์ลิงก์นี้ในที่สาธารณะนะ เปิดไว้ให้คนที่ได้รับเชิญ">Please don't post the link in public. It is for invited players.</li>
+  </ul>
+</section>
+<section class="droid">
+  <h2 class="big" data-en="On Android? Play the full game" data-th="ใช้ Android ใช่ไหม? เล่นตัวเต็มได้เลย">On Android? Play the full game</h2>
+  <p data-en="All 3 courses, 54 holes, and it runs smoother. Send us your Gmail first, then press these two in order." data-th="ครบ 3 สนาม 54 หลุม และลื่นกว่า ส่ง Gmail ของคุณมาให้เราเพิ่มชื่อก่อน แล้วกดสองปุ่มนี้ตามลำดับ">All 3 courses, 54 holes, and it runs smoother. Send us your Gmail first, then press these two in order.</p>
+  <ol>
+    <li><a href="https://play.google.com/apps/testing/com.golftasy.game" data-en="1. Join the test" data-th="1. กดเข้าร่วมทดสอบ">1. Join the test</a></li>
+    <li><a href="https://play.google.com/store/apps/details?id=com.golftasy.game" data-en="2. Install from Google Play" data-th="2. ติดตั้งจาก Google Play">2. Install from Google Play</a></li>
+  </ol>
+</section>
+</main>
+<footer><a href="../privacy/" data-en="Privacy Policy" data-th="นโยบายความเป็นส่วนตัว">Privacy Policy</a><span>© 2026 Golftasy</span></footer>
+<script>
+(function () {
+  var d = document, root = d.documentElement, btn = d.getElementById('lang');
+  function set(l) {
+    root.lang = l;
+    d.querySelectorAll('[data-' + l + ']').forEach(function (e) { e.textContent = e.getAttribute('data-' + l); });
+    btn.textContent = l === 'th' ? 'EN' : 'ไทย';
+  }
+  var l = null; try { l = localStorage.getItem('lang'); } catch (e) {}
+  if ((l || ((navigator.language || '').indexOf('th') === 0 ? 'th' : 'en')) === 'th') set('th');
+  btn.addEventListener('click', function () { var n = root.lang === 'th' ? 'en' : 'th'; set(n); try { localStorage.setItem('lang', n); } catch (e) {} });
+})();
+</script>
+</body>
+</html>
