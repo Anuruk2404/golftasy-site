@@ -144,7 +144,7 @@ footer a { color: #d9f5de; padding: 10px 0; }
 .sheet li span { width: 60px; height: 60px; border-radius: 50%; background: #9fd6f5 50% 3px/88px auto no-repeat; border: 3px solid var(--ink); }
 .sheet .you { border-bottom: 3px dashed var(--mango); color: #a85b00; } .sheet .you span { border-style: dashed; background: #fff; display: grid; place-items: center; }
 .join-text { display: grid; gap: 16px; justify-items: start; } .join-text .big { text-align: left; white-space: pre-line; }
-.join-text > p { font-size: 1.3rem; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,.5); }
+.join-text > p { white-space: pre-line; font-size: 1.3rem; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,.5); }
 .join-text ol { display: grid; gap: 12px; } .join-text ol li { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; font-size: 1.2rem; font-weight: 500; text-shadow: 0 2px 4px rgba(0,0,0,.5); }
 .join-text .ball { width: 56px; height: 58px; font-size: 1.5rem; text-shadow: none; }
 .join-text .play { width: 330px; }
